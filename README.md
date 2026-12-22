@@ -163,3 +163,6 @@ git tag v0.7.1 && git push origin main v0.7.1
 | `backup.rs`, `updater.rs`, `autostart.rs` | Export, import and daily copies; self-update; start at sign-in |
 | `app.rs`, `events.rs`, `theme.rs` | App state, background job messages, theme |
 | `ui_*.rs` | The egui screens |
+
+## License
+CaVault is released under the [MIT License](LICENSE). You're free to use, change and share it, as long as you keep the copyright notice.
