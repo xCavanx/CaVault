@@ -28,6 +28,46 @@ mod ui_wishlist;
 mod updater;
 mod watcher;
 
+/// Helpers for tests that need a real, separately named program running for a while.
+///
+/// The test program itself is copied to the wanted name and started with `sleeper_args()`: it then does
+/// nothing but wait. (Copying the system's `sleep` does not work everywhere - on some systems it is one
+/// shared program that only behaves like `sleep` under its own name.)
+#[cfg(test)]
+mod testutil {
+    use std::path::Path;
+    use std::process::Command;
+
+    pub const SLEEP_ENV: &str = "CAVAULT_TEST_SLEEP_SECS";
+    pub const SLEEPER_TEST: &str = "testutil::sleeper_helper";
+
+    /// Make `dest` a copy of the running test program.
+    pub fn install_sleeper(dest: &Path) {
+        std::fs::copy(std::env::current_exe().unwrap(), dest).unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(dest, std::fs::Permissions::from_mode(0o755)).unwrap();
+        }
+    }
+
+    /// `dest` waiting for `secs` seconds.
+    pub fn sleeper_command(dest: &Path, secs: u64) -> Command {
+        let mut c = Command::new(dest);
+        c.args(["--exact", SLEEPER_TEST, "--nocapture", "--test-threads=1"]).env(SLEEP_ENV, secs.to_string());
+        c.stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
+        c
+    }
+
+    /// Only does something when started by `sleeper_command`; in a normal test run it returns at once.
+    #[test]
+    fn sleeper_helper() {
+        if let Some(secs) = std::env::var(SLEEP_ENV).ok().and_then(|s| s.parse::<u64>().ok()) {
+            std::thread::sleep(std::time::Duration::from_secs(secs));
+        }
+    }
+}
+
 use eframe::egui;
 
 impl eframe::App for app::App {

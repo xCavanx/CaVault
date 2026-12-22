@@ -367,9 +367,9 @@ mod tests {
         use std::os::unix::fs::PermissionsExt;
         let dir = std::env::temp_dir().join(format!("cavault-handoff-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        std::fs::copy("/bin/sleep", dir.join("realgame")).unwrap();
+        crate::testutil::install_sleeper(&dir.join("realgame"));
         let script = dir.join("start.sh");
-        std::fs::write(&script, "#!/bin/sh\ncd \"$(dirname \"$0\")\"\nnohup ./realgame 7 >/dev/null 2>&1 &\n").unwrap();
+        std::fs::write(&script, format!("#!/bin/sh\ncd \"$(dirname \"$0\")\"\n{}=7 nohup ./realgame --exact {} --nocapture --test-threads=1 >/dev/null 2>&1 &\n", crate::testutil::SLEEP_ENV, crate::testutil::SLEEPER_TEST)).unwrap();
         std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755)).unwrap();
 
         let run = |watch: &str| {

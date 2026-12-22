@@ -423,7 +423,12 @@ mod tests {
         std::fs::create_dir_all(steam.join("userdata/222/config")).unwrap();
         std::fs::write(
             steam.join("steamapps/libraryfolders.vdf"),
-            format!("\"libraryfolders\"\n{{\n\t\"0\"\n\t{{\n\t\t\"path\"\t\t\"{}\"\n\t}}\n\t\"1\"\n\t{{\n\t\t\"path\"\t\t\"{}\"\n\t}}\n}}\n", steam.display(), other.display()),
+            format!(
+                "\"libraryfolders\"\n{{\n\t\"0\"\n\t{{\n\t\t\"path\"\t\t\"{}\"\n\t}}\n\t\"1\"\n\t{{\n\t\t\"path\"\t\t\"{}\"\n\t}}\n}}\n",
+                // Steam writes a backslash in a path as \\
+                steam.display().to_string().replace('\\', "\\\\"),
+                other.display().to_string().replace('\\', "\\\\")
+            ),
         )
         .unwrap();
         std::fs::write(other.join("steamapps/appmanifest_70.acf"), "\"AppState\"\n{\n\"appid\" \"70\"\n\"name\" \"Half-Life\"\n\"installdir\" \"Half-Life\"\n}").unwrap();

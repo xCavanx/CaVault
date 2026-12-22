@@ -192,14 +192,14 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("cavault-watch-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let exe = dir.join("outsidegame");
-        std::fs::copy("/bin/sleep", &exe).unwrap();
+        crate::testutil::install_sleeper(&exe);
 
         let shared: Shared = Arc::new(Mutex::new(WatchState { enabled: true, entries: vec![WatchEntry::new("og", &exe, "")], skip: HashSet::new() }));
         let (tx, rx) = std::sync::mpsc::channel();
         spawn(shared.clone(), tx, eframe::egui::Context::default(), Duration::from_millis(500), 2);
 
         // started by "the user", not by CaVault
-        let mut child = std::process::Command::new(&exe).arg("5").spawn().unwrap();
+        let mut child = crate::testutil::sleeper_command(&exe, 5).spawn().unwrap();
         let first = rx.recv_timeout(Duration::from_secs(10)).unwrap();
         assert!(matches!(first, Event::ExternalStarted { ref id } if id == "og"));
         let _ = child.wait();
@@ -213,7 +213,7 @@ mod tests {
 
         // a game CaVault is timing itself is left alone
         shared.lock().unwrap().skip.insert("og".into());
-        let mut child = std::process::Command::new(&exe).arg("3").spawn().unwrap();
+        let mut child = crate::testutil::sleeper_command(&exe, 3).spawn().unwrap();
         assert!(rx.recv_timeout(Duration::from_secs(4)).is_err(), "must not double-count");
         let _ = child.wait();
         std::fs::remove_dir_all(dir).unwrap();
