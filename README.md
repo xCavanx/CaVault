@@ -13,7 +13,7 @@ On Linux you need OpenGL, plus `libxkbcommon-x11` if you're on X11. This was pri
 ## Library
 Games show as cover cards, or as rows if you switch on **List**. Click one for details, double-click to play. You can search by title, genre, tag or developer, sort by name, last played, most played or recently added, and filter by status, tag, favourites, installed here or missing cover. The **Size** slider changes the cover size.
 
-Games you have on another computer but not this one appear dimmed (Can be filtered out by selecing Installed Here). Their playtime still counts towards the totals.
+Games you have on another computer but not this one appear dimmed (Can be filtered out by selecting Installed Here). Their playtime still counts towards the totals.
 
 Each game has a status (Unplayed, Playing, Completed or Shelved), a favourite flag, tags, notes, year, developer and genres. The *On this device* section holds the executable, launch arguments, Wine/Proton setup and process to watch. None of that is synced.
 
@@ -48,7 +48,7 @@ Some old games launch a second program and exit straight away. For those, set **
 ### Steam
 For Steam games, CaVault reads the playtime the Steam client already stores on disk (`userdata/<id>/config/localconfig.vdf` and the `appmanifest_*.acf` files). You don't need an API key, and nothing is sent anywhere.
 
-The total shown is Steam's figure plus anything CaVault has timed since it last read it, so time isn't counted twice. Steam's figure covers your whole account, so it isn't added up across devices either..
+The total shown is Steam's figure plus anything CaVault has timed since it last read it, so time isn't counted twice. Steam's figure covers your whole account, so it isn't added up across devices either.
 
 CaVault reads the files at start-up, after each session and every few minutes. *Settings > Steam* has an **Import now** button and a field for a non-standard Steam folder.
 
@@ -137,7 +137,16 @@ rustup target add x86_64-pc-windows-gnu
 cargo build --release --target x86_64-pc-windows-gnu
 ```
 
-`.github/workflows/build.yml` builds and tests every push on both systems. Pushing a tag like `v0.7.0` attaches the executables and their `.sha256` files to a release.
+`.github/workflows/build.yml` builds and tests every push on both systems. Pushing a tag like `v0.7.1` attaches the executables and their `.sha256` files to a release.
+
+## Versions and releases
+The version is always visible in the app: next to the name in the top bar (click it to open Settings), in the window title, and at the bottom of Settings. It comes from `version` in `Cargo.toml`. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+
+To make a release, bump `version` in `Cargo.toml`, add a section to `CHANGELOG.md`, commit, then tag and push:
+
+```bash
+git tag v0.7.1 && git push origin main v0.7.1
+```
 
 ## Code layout
 | File | What's in it |
