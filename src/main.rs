@@ -72,7 +72,7 @@ fn main() -> eframe::Result {
     };
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("CaVault")
+            .with_title(concat!("CaVault ", env!("CARGO_PKG_VERSION")))
             .with_app_id("cavault")
             .with_inner_size([1180.0, 760.0])
             .with_min_inner_size([760.0, 480.0]),

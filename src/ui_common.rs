@@ -99,6 +99,10 @@ impl App {
         ui.add_space(6.0);
         ui.horizontal(|ui| {
             ui.label(RichText::new("CaVault").heading().color(ACCENT));
+            let ver = ui.add(egui::Label::new(RichText::new(concat!("v", env!("CARGO_PKG_VERSION"))).small().weak()).sense(egui::Sense::click()));
+            if ver.on_hover_text(concat!("CaVault ", env!("CARGO_PKG_VERSION"), " - click to check for updates")).on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+                self.tab = Tab::Settings;
+            }
             ui.add_space(14.0);
             let live = self.st.games.values().filter(|g| !g.meta.deleted).count();
             let wishes = self.st.wishlist.values().filter(|w| !w.deleted).count();

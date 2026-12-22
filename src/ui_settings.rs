@@ -150,7 +150,7 @@ impl App {
                 ui.add_space(14.0);
 
                 ui.heading("Updates");
-                ui.label(format!("This is CaVault {}.", crate::updater::CURRENT));
+                ui.label(RichText::new(format!("This is CaVault {}.", crate::updater::CURRENT)).strong());
                 ui.checkbox(&mut self.st.settings.check_updates, "Check for a newer version when CaVault starts");
                 ui.horizontal(|ui| {
                     ui.label("Releases repository");
@@ -211,7 +211,7 @@ impl App {
                     self.dirty = true;
                 }
                 ui.add_space(6.0);
-                ui.label(RichText::new(concat!("CaVault ", env!("CARGO_PKG_VERSION"))).weak());
+                ui.label(RichText::new(format!("CaVault {} ({} {})", crate::updater::CURRENT, std::env::consts::OS, std::env::consts::ARCH)).weak());
             });
         });
     }

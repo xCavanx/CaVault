@@ -1,9 +1,7 @@
 # CaVault
-
 A game library for Linux and Windows. It finds the games on your computer, launches them, tracks how long you play, and keeps everything in sync between machines through a private GitHub repo. It's a single executable, written in Rust with egui.
 
 ## Getting started
-
 Download the file for your system from Releases (or the CI artifacts) and run it. There's no installer.
 
 Data is stored in:
